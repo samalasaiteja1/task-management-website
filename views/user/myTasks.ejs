@@ -1,0 +1,61 @@
+<%- include('../partials/navbar') %>
+<% if (user) { %>
+  <h4 class="welcome-msg">Welcome, <%= user.name %></h4>
+<% } %>
+
+<div class="container">
+  <h3 class="mb-3">📌Personal Tasks</h3>
+ <a href="/user/dashboard" class="btn btn-outline-secondary btn-sm">
+      📥View Assigned Tasks
+    </a>
+ <div class="search-wrapper">
+  <form method="GET" action="/user/my-tasks" class="dashboard-search">
+    <input
+      type="text"
+      name="search"
+      class="search-input"
+      placeholder="Search your tasks..."
+      value="<%= search || '' %>"
+    >
+    <button class="search-btn">🔍 Search</button>
+  </form>
+  
+</div>
+  <% if(tasks.length === 0){ %>
+    <div class="alert alert-info">No tasks found.</div>
+  <% } else { %>
+    <div class="list-group">
+      <% tasks.forEach(t => { %>
+        <div class="list-group-item">
+          <h5><%= t.title %></h5>
+          <p class="text-muted"><%= t.description || 'No description' %></p>
+          <small>📅 Deadline: <%= t.dueDate ? t.dueDate.toDateString() : 'Not set' %></small>
+          <p>Status:
+            <% if(t.status === 'Finished'){ %>
+              <span class="badge bg-success">Finished</span>
+            <% } else { %>
+              <span class="badge bg-warning text-dark">Pending</span>
+            <% } %>
+          </p>
+
+          <div class="mt-2">
+            <% if(t.status !== 'Finished'){ %>
+              <form method="POST" action="/user/my-tasks/<%= t._id %>/finish" style="display:inline;">
+                <button class="btn btn-sm btn-success">✔ Mark as Finished</button>
+              </form>
+            <% } %>
+
+            <form method="POST" action="/user/my-tasks/<%= t._id %>/delete" style="display:inline;" onsubmit="return confirm('Delete this task?')">
+              <button class="btn btn-sm btn-danger ms-2">🗑 Delete</button>
+            </form>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <div class="mt-4">
+    <a href="/user/add-task" class="btn btn-success btn-sm">➕ Add Task</a>
+    
+  </div>
+</div>

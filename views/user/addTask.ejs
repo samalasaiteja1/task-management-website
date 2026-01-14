@@ -1,0 +1,17 @@
+<%- include('../partials/navbar') %>
+
+<div class="form-container">
+  <h2>Add Your Task</h2>
+  <form method="POST" action="/user/add-task">
+    <input name="title" placeholder="Task Name" required>
+    <textarea name="description" placeholder="Task Description"></textarea>
+    <input type="date" name="dueDate">
+    <button>Add Task</button>
+  </form>
+  <div class="mt-4">
+    <a href="/user/my-tasks" class="btn btn-success btn-sm">View Personal Tasksk</a>
+     <a href="/user/dashboard" class="btn btn-success btn-sm">
+      View Personal Tasksk
+    </a>
+  </div>
+</div>

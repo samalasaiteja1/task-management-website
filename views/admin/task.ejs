@@ -1,0 +1,25 @@
+<%- include('../partials/navbar') %>
+
+<div class="form-container">
+  <h2>Add Task</h2>
+
+  <form method="POST" action="/admin/task">
+    <input name="title" placeholder="Task Name" required>
+    <textarea name="description" placeholder="Task Description"></textarea>
+    <input type="date" name="dueDate" required>
+
+    <select name="assignedTo" required>
+      <% users.forEach(u => { %>
+        <option value="<%= u._id %>"><%= u.name %></option>
+      <% }) %>
+    </select>
+
+    <button>Add Task</button>
+    <div class="mt-4">
+    <a href="/admin/dashboard" class="btn btn-success btn-sm">View Assigned Tasks</a>
+     <a href="/admin/user-tasks" class="btn btn-success btn-sm">
+      View Personal Tasksk
+    </a>
+  </div>
+  </form>
+</div>

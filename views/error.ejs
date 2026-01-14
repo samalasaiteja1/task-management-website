@@ -1,0 +1,19 @@
+<%- include('partials/navbar') %>
+
+<div class="error-wrapper">
+  <div class="error-card">
+    <div class="error-icon">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+
+    <h2>Access Denied</h2>
+
+    <p class="error-message">
+      <%= message %>
+    </p>
+
+    <div class="error-actions">
+      <a href="javascript:history.back()">⬅ Go Back</a>
+    </div>
+  </div>
+</div>
