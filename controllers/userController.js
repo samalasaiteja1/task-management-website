@@ -107,3 +107,27 @@ exports.deleteTask = async (req, res) => {
     res.render('error', { message: 'Unable to delete task' });
   }
 };
+exports.editTask = async (req, res) => {
+  const task = await Task.findById(req.params.id);
+
+  if (!task || task.createdBy.toString() !== req.user.id) {
+    return res.render('error', { message: 'Access denied' });
+  }
+
+  res.render('user/editTask', { task, user: req.user });
+};
+
+exports.updateTask = async (req, res) => {
+  const task = await Task.findById(req.params.id);
+
+  if (!task || task.createdBy.toString() !== req.user.id) {
+    return res.render('error', { message: 'Access denied' });
+  }
+
+  task.title = req.body.title;
+  task.description = req.body.description;
+  task.dueDate = req.body.dueDate;
+
+  await task.save();
+  res.redirect('/user/my-tasks');
+};

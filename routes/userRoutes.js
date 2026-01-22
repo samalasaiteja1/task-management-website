@@ -17,5 +17,7 @@ router.post('/my-tasks/:id/finish', verifyUser, userController.markFinished);
 
 // ✅ DELETE TASK (User can delete ONLY their own tasks)
 router.post('/my-tasks/:id/delete', verifyUser, userController.deleteTask);
-
+// Edit Task (User-created only)
+router.get('/my-tasks/:id/edit', verifyUser, userController.editTask);
+router.post('/my-tasks/:id/edit', verifyUser, userController.updateTask);
 module.exports = router;

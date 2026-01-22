@@ -55,7 +55,15 @@
 
               <form method="POST" action="/admin/task/<%= t._id %>/delete" onsubmit="return confirm('Delete this task?')" class="mt-2">
                 <button class="btn btn-sm btn-danger w-100">Delete</button>
+                <a
+  href="/admin/task/<%= t._id %>/edit"
+  class="btn btn-sm btn-warning ms-2"
+>
+  ✏️ Edit
+</a>
               </form>
+              
+
             </div>
           </div>
         </div>

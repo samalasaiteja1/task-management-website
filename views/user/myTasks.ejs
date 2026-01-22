@@ -48,6 +48,14 @@
             <form method="POST" action="/user/my-tasks/<%= t._id %>/delete" style="display:inline;" onsubmit="return confirm('Delete this task?')">
               <button class="btn btn-sm btn-danger ms-2">🗑 Delete</button>
             </form>
+<a
+  href="/user/my-tasks/<%= t._id %>/edit"
+  class="btn btn-sm btn-warning ms-2"
+>
+  ✏️ Edit
+</a>
+
+
           </div>
         </div>
       <% }) %>

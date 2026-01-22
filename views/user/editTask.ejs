@@ -1,0 +1,128 @@
+<%- include('../partials/navbar') %>
+
+<!-- Inline CSS for User Edit Task Page -->
+<style>
+/* ===============================
+   USER EDIT TASK PAGE
+================================ */
+.container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  font-family: Arial, sans-serif;
+}
+
+.container h3 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.form-control,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ✅ Green Update Button */
+button.btn-primary {
+  background-color: #28a745; /* Green */
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+button.btn-primary:hover {
+  background-color: #218838; /* Darker Green on hover */
+}
+
+/* Cancel Button Gray */
+a.btn-secondary {
+  display: inline-block;
+  text-decoration: none;
+  color: #495057;
+  background-color: #e2e6ea;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+a.btn-secondary:hover {
+  background-color: #d6d8db;
+}
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+    margin: 20px;
+  }
+
+  button.btn-primary,
+  a.btn-secondary {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+</style>
+
+<div class="container">
+  <h3 class="mb-3">✏️ Edit Task</h3>
+
+  <form method="POST" action="/user/my-tasks/<%= task._id %>/edit">
+    <div class="mb-3">
+      <label>Title</label>
+      <input
+        type="text"
+        name="title"
+        class="form-control"
+        value="<%= task.title %>"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label>Description</label>
+      <textarea name="description" class="form-control"><%= task.description %></textarea>
+    </div>
+
+    <div class="mb-3">
+      <label>Due Date</label>
+      <input
+        type="date"
+        name="dueDate"
+        class="form-control"
+        value="<%= task.dueDate ? task.dueDate.toISOString().split('T')[0] : '' %>"
+      />
+    </div>
+
+    <button class="btn btn-primary">💾 Update Task</button>
+    <a href="/user/my-tasks" class="btn btn-secondary ms-2">Cancel</a>
+  </form>
+</div>

@@ -124,3 +124,69 @@ exports.deleteTask = async (req, res) => {
     res.render('error', { message: 'Unable to delete task' });
   }
 };
+// ================= EDIT TASK (ADMIN) =================
+
+// SHOW EDIT FORM
+exports.editTask = async (req, res) => {
+  try {
+    const task = await Task.findById(req.params.id)
+      .populate('assignedTo', 'name')
+      .populate('createdBy', 'name');
+
+    if (!task) {
+      return res.render('error', { message: 'Task not found' });
+    }
+
+    const users = await User.find({ role: 'user' });
+
+    // ✅ SMART CANCEL URL
+    const cancelUrl = task.createdBy === null
+      ? '/admin/dashboard'
+      : '/admin/user-tasks';
+
+    res.render('admin/editTask', {
+      task,
+      users,
+      user: req.user,
+      cancelUrl
+    });
+  } catch (err) {
+    console.error(err);
+    res.render('error', { message: 'Unable to load edit page' });
+  }
+};
+
+// ================= UPDATE TASK (ADMIN) =================
+exports.updateTask = async (req, res) => {
+  try {
+    const { title, description, dueDate, assignedTo, status } = req.body;
+
+    const task = await Task.findById(req.params.id);
+
+    if (!task) {
+      return res.render('error', { message: 'Task not found' });
+    }
+
+    // Update fields
+    task.title = title;
+    task.description = description;
+    task.dueDate = dueDate;
+    task.assignedTo = assignedTo;
+    task.status = status;
+
+    await task.save();
+
+    // ✅ SMART REDIRECT
+    if (task.createdBy === null) {
+      // Admin-created task
+      return res.redirect('/admin/dashboard');
+    } else {
+      // User-created task
+      return res.redirect('/admin/user-tasks');
+    }
+
+  } catch (err) {
+    console.error(err);
+    res.render('error', { message: 'Unable to update task' });
+  }
+};

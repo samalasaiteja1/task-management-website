@@ -59,7 +59,15 @@
               onsubmit="return confirm('Delete this task?')"
             >
               <button class="btn btn-sm btn-danger">Delete</button>
+                   <a
+  href="/admin/task/<%= t._id %>/edit"
+  class="btn btn-sm btn-warning ms-2"
+>
+  ✏️ Edit
+</a>
             </form>
+       
+
           </div>
         </div>
       <% }) %>

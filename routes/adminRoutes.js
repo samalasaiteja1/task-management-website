@@ -14,5 +14,8 @@ router.get('/user-tasks', verifyAdmin, adminController.userTasks);
 
 // ✅ DELETE TASK (Admin can delete ANY task)
 router.post('/task/:id/delete', verifyAdmin, adminController.deleteTask);
+// Edit Task (Admin – can edit ANY task)
+router.get('/task/:id/edit', verifyAdmin, adminController.editTask);
+router.post('/task/:id/edit', verifyAdmin, adminController.updateTask);
 
 module.exports = router;
